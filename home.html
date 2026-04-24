@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social Media</title>
+</head>
+<body>
+
+<h1>Social Media App</h1>
+
+{% if user %}
+    <p>Welcome {{ user }}</p>
+
+    <form method="POST" action="/add">
+        <input type="text" name="content" placeholder="What's on your mind?" required>
+        <button type="submit">Post</button>
+    </form>
+{% else %}
+    <a href="/login">Login</a> |
+    <a href="/register">Register</a>
+{% endif %}
+
+<hr>
+
+{% for post in posts %}
+    <div>
+        <b>{{ post.user }}</b>
+        <br>
+
+        <!-- FOLLOW BUTTON -->
+        <a href="/follow/{{ post.user }}">Follow</a>
+
+        <!-- FOLLOWERS COUNT -->
+        {% for u in users %}
+            {% if u.username == post.user %}
+                <p>Followers: {{ u.followers | length }}</p>
+            {% endif %}
+        {% endfor %}
+
+        <p>{{ post.content }}</p>
+
+        <p>❤️ Likes: {{ post.likes }}</p>
+        <a href="/like/{{ loop.index0 }}">Like</a>
+
+        <form method="POST" action="/comment/{{ loop.index0 }}">
+            <input type="text" name="comment" placeholder="Write comment..." required>
+            <button type="submit">Comment</button>
+        </form>
+
+        {% for c in post.comments %}
+            <p>💬 <b>{{ c.user }}</b>: {{ c.text }}</p>
+        {% endfor %}
+    </div>
+    <hr>
+{% endfor %}
+
+</body>
+</html>
